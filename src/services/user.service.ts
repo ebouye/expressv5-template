@@ -1,4 +1,4 @@
-import { Prisma } from "../generated/prisma";
+import { Prisma } from "../../generated/prisma";
 import { UpdateUserData, UserResponse, RegisterData } from "../types/";
 import { prisma } from "../utils/prisma-client";
 
