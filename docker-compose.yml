@@ -1,7 +1,7 @@
 services:
   database:
     image: mysql:8.4.5
-    container_name: template_db
+    container_name: inventory_database
     restart: always
     environment:
       MYSQL_DATABASE: ${DB_NAME:-templatedb}
@@ -13,7 +13,7 @@ services:
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
-    container_name: template_pma
+    container_name: inventory_pma
     restart: always
     depends_on:
       - database

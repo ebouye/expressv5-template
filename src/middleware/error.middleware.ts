@@ -1,5 +1,6 @@
 import { Response, Request, NextFunction } from "express";
 import { HttpError } from "../utils/http-error";
+import HttpStatusCodes from "../utils/http-status-codes";
 
 export const errorHandler = (
   err: any,
@@ -7,9 +8,8 @@ export const errorHandler = (
   res: Response,
   next: NextFunction
 ) => {
-  if (res.headersSent) {
-    return next(err);
-  }
+
+  console.log(err);
 
   if (err instanceof HttpError) {
     return res.status(err.statusCode).json({
@@ -18,9 +18,11 @@ export const errorHandler = (
     });
   }
 
-  console.error("🚨 Error", err);
-  res.status(500).json({
-    success: false,
+  const statusCode = err.statusCode || HttpStatusCodes.INTERNAL_SERVER_ERROR;
+
+  console.error("🚨 Error", err.stack);
+  res.status(statusCode).json({
+    status: "error",
     message: err.message || "Internal Server Error",
   });
 };

@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import { LoginData, RegisterData } from "../types/auth.types";
 import { HttpError } from "../utils/http-error";
 import { createAccessToken, createRefreshToken } from "../utils/jwt";
@@ -13,21 +13,27 @@ const MAX_AGE_REFRESH_TOKEN = 7 * 24 * 3600 * 1000;
 
 // Functions
 
-async function login(req: Request, res: Response) {
+async function login(req: Request, res: Response, next: NextFunction) {
   const loginData = req.body as LoginData;
-  const { refreshToken, accessToken } = await authService.login(loginData);
-  res
-    .status(HttpStatusCodes.OK)
-    .cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 3600 * 1000,
-    })
-    .json({
-      success: true,
-      data: { accessToken },
-    });
+
+  try {
+    const { refreshToken, accessToken } = await authService.login(loginData);
+    res
+      .status(HttpStatusCodes.OK)
+      .cookie("refreshToken", refreshToken, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "strict",
+        maxAge: 7 * 24 * 3600 * 1000,
+      })
+      .json({
+        success: true,
+        data: { accessToken },
+      });
+  } catch (error) {
+    next(error);
+  }
+
 }
 
 async function register(req: Request, res: Response) {

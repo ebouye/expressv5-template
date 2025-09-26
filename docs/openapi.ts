@@ -2,14 +2,14 @@ import {
   OpenApiGeneratorV3,
   OpenAPIRegistry,
 } from "@asteasolutions/zod-to-openapi";
-import { TodoSchema } from "../validators/todo.validator";
-import { UserIdSchema, UserSchema } from "../validators/user.validator";
+import { TodoSchema } from "../src/validators/todo.validator";
+import { UserIdSchema, UserSchema } from "../src/validators/user.validator";
 import { z } from "zod";
 import { writeFileSync } from "node:fs";
 import path, { dirname } from "node:path";
 import yaml from "yaml";
 import { fileURLToPath } from "node:url";
-import { registerSchema } from "../validators/auth.validator";
+import { registerSchema } from "../src/validators/auth.validator";
 
 const registry = new OpenAPIRegistry();
 const __filename = fileURLToPath(import.meta.url);

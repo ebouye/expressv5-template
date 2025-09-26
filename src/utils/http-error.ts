@@ -5,10 +5,14 @@ import HttpStatusCodes from "./http-status-codes";
  */
 export class HttpError extends Error {
   public statusCode: HttpStatusCodes;
+  public details?: any;
 
-  constructor(statusCode: HttpStatusCodes, message: string) {
+  constructor(statusCode: HttpStatusCodes, message: string, details?: any) {
     super(message);
     this.statusCode = statusCode;
+    this.details = details;
+
+    
     Object.setPrototypeOf(this, HttpError.prototype);
   }
 }
