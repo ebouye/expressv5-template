@@ -1,0 +1,286 @@
+openapi: 3.0.0
+info:
+  title: TODO List API
+  version: 1.0.0
+  description: API documentation for your Node.js Express Todo App
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    CreateTodoInput:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 2
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 1000
+      required:
+        - title
+    Todo:
+      allOf:
+        - $ref: "#/components/schemas/CreateTodoInput"
+        - type: object
+          properties:
+            id:
+              type: number
+              example: 1
+            ownerId:
+              type: number
+              example: 34
+          required:
+            - id
+            - ownerId
+    UserId:
+      type: number
+    RegisterInput:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+          pattern: ^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)
+        name:
+          type: string
+          minLength: 2
+          maxLength: 50
+      required:
+        - email
+        - password
+        - name
+    User:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 1
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+          minLength: 2
+          maxLength: 50
+      required:
+        - id
+        - email
+        - name
+  parameters: {}
+paths:
+  /api/todos:
+    post:
+      tags:
+        - Todos
+      description: Create new todo by a user
+      summary: Create a todo
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/Todo"
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/UserId"
+          required: true
+          name: id
+          in: path
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/todos/:id:
+    get:
+      tags:
+        - Todos
+      description: Get a todo by id from a user
+      summary: Get a todo
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/UserId"
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+    put:
+      tags:
+        - Todos
+      description: Update a todo by id from a user
+      summary: Update a todo
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/Todo"
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/UserId"
+          required: true
+          name: id
+          in: path
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+    delete:
+      tags:
+        - Todos
+      description: Delete a todo by id from a user
+      summary: Delete a todo
+      security:
+        - bearerAuth: []
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/UserId"
+          required: true
+          name: id
+          in: path
+      responses:
+        "204":
+          description: No Content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+  /api/auth/register:
+    post:
+      tags:
+        - Auth
+      description: User register
+      summary: Register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              items:
+                $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterInput"
+  /api/auth/login:
+    post:
+      tags:
+        - Auth
+      description: User login
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              items:
+                $ref: "#/components/schemas/LoginInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterInput"
+  /api/users/profile:
+    get:
+      tags:
+        - Users
+      description: Get user profile a user
+      summary: User profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    put:
+      tags:
+        - Users
+      description: Update user profile a user
+      summary: Update user profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              items:
+                $ref: "#/components/schemas/UpdateUserInput"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+  /api/users/uploads/photos:
+    post:
+      tags:
+        - Users
+      description: Upload user profile photo
+      summary: Upload user profile photo
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: OK
+  /api/users/logout:
+    post:
+      tags:
+        - Users
+      description: Logout user
+      summary: Logout
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: No Content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
