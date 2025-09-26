@@ -9,7 +9,7 @@
     "start": "node dist/server.js",
     "build": "pnpm exec tsc"
   },
-  "author": "Eliphaz Bouye",
+  "author": "Sophonie Bouye",
   "license": "MIT",
   "dependencies": {
     "@asteasolutions/zod-to-openapi": "^7.3.4",
