@@ -7,7 +7,9 @@ const createUser = async (data: RegisterData): Promise<UserResponse> => {
     data,
     select: {
       id: true,
-      name: true,
+      firstName: true,
+      lastName: true,
+      password: true,
       email: true,
       profilePhoto: true,
       createdAt: true,
@@ -23,7 +25,8 @@ const findUserById = async (
     select: {
       id: true,
       email: true,
-      name: true,
+      firstName: true,
+      lastName: true,
       profilePhoto: true,
       createdAt: true,
     },
@@ -38,7 +41,8 @@ const findUserByEmail = async (
     select: {
       id: true,
       email: true,
-      name: true,
+      firstName: true,
+      lastName: true,
       password: true,
       profilePhoto: true,
       createdAt: true,
@@ -55,7 +59,8 @@ const updateUser = async (
     data,
     select: {
       id: true,
-      name: true,
+      firstName: true,
+      lastName: true,
       email: true,
       profilePhoto: true,
       updatedAt: true,
@@ -72,7 +77,8 @@ const uploadPhoto = async (
     data: { profilePhoto: photoUrl },
     select: {
       id: true,
-      name: true,
+      firstName: true,
+      lastName: true,
       email: true,
       profilePhoto: true,
       updatedAt: true,

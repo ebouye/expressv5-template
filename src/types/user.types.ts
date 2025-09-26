@@ -1,6 +1,7 @@
 export interface UserResponse {
   id: number;
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
   password?: string;
   profilePhoto: string | null;
@@ -9,7 +10,8 @@ export interface UserResponse {
 }
 
 export interface UpdateUserData {
-  name?: string;
+  firstName?: string;
+  lastName?: string;
   profilePhoto?: string;
 }
 
