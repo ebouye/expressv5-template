@@ -7,11 +7,7 @@ import authService from "../services/auth.service";
 import userService from "../services/user.service";
 import jwt from "jsonwebtoken";
 
-// Variables
-
 const MAX_AGE_REFRESH_TOKEN = 7 * 24 * 3600 * 1000;
-
-// Functions
 
 async function login(req: Request, res: Response, next: NextFunction) {
   const loginData = req.body as LoginData;
